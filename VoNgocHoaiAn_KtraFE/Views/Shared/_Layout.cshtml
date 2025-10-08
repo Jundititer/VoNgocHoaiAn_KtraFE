@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container" style="display:flex; align-items:center; justify-content:space-between;">
+
+            <!-- Logo -->
+            <a href="@Url.Action("Index", "Home")" class="navbar-brand" style="display:flex; align-items:center; gap:8px;">
+                <img src="~/Content/images/logo.jpg" alt="Logo" style="height:40px; border-radius:6px;" />
+                <span style="color:white; font-weight:bold;">Amazon</span>
+            </a>
+
+            <!-- Ô tìm kiếm -->
+            <form class="form-inline" style="flex:1; max-width:500px; display:flex; align-items:center; margin:0 20px;">
+                <input type="text" class="form-control" placeholder="Tìm kiếm sản phẩm..." style="width:100%; border-radius:20px; padding:6px 12px;" />
+            </form>
+
+            <!-- Nút chức năng -->
+            <div style="display:flex; gap:15px;">
+                <a href="@Url.Action("Login", "Account")" style="color:white; text-decoration:none;">
+                    <i class="glyphicon glyphicon-user"></i> Đăng nhập
+                </a>
+                <a href="#" style="color:white; text-decoration:none;">
+                    <i class="glyphicon glyphicon-shopping-cart"></i> Giỏ hàng
+                </a>
+            </div>
+
+        </div>
+    </div>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

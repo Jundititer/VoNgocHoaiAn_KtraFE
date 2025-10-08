@@ -1,0 +1,178 @@
+﻿@model VoNgocHoaiAn_KtraFE.Models.Product
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f6f6f6;
+    }
+
+    /* --- Logo --- */
+    .logo-bar {
+        text-align: center;
+        padding: 20px 0;
+    }
+
+        .logo-bar img {
+            height: 70px;
+            object-fit: contain;
+        }
+
+    /* --- Khung sản phẩm --- */
+    .product-container {
+        display: flex;
+        gap: 40px;
+        max-width: 1000px;
+        margin: 20px auto 50px auto;
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .image-section {
+        flex: 1;
+        text-align: center;
+    }
+
+    .main-img {
+        width: 350px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+
+    .thumb-container {
+        margin-top: 10px;
+    }
+
+    .thumb {
+        width: 80px;
+        margin: 5px;
+        border: 2px solid transparent;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .thumb:hover {
+            border-color: #0077ff;
+        }
+
+    .info-section {
+        flex: 1.2;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .product-name {
+        font-size: 28px;
+        font-weight: bold;
+        color: #222;
+    }
+
+    .price {
+        color: #c92127;
+        font-size: 22px;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    .description {
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .size-btn {
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin: 4px;
+        padding: 8px 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .size-btn:hover {
+            border-color: #0077ff;
+            color: #0077ff;
+        }
+
+    .selected-size {
+        margin-top: 8px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .add-to-cart {
+        background-color: #ffa41c;
+        color: white;
+        padding: 14px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background 0.2s;
+    }
+
+        .add-to-cart:hover {
+            background-color: #f79300;
+        }
+</style>
+
+<div class="product-container">
+    <div class="image-section">
+        <img id="mainImage" src="@Model.Images.First()" class="main-img" />
+        <div class="thumb-container">
+            @foreach (var img in Model.Images)
+            {
+                <img src="@img" class="thumb" />
+            }
+        </div>
+    </div>
+
+    <div class="info-section">
+        <div>
+            <h2 class="product-name">@Model.Name</h2>
+            <p class="price">@Model.Price VNĐ</p>
+            <p class="description">@Model.Description</p>
+
+            <div>
+                <h4>Chọn Size:</h4>
+                @foreach (var size in Model.Sizes)
+                {
+                    <button class="size-btn">@size</button>
+                }
+                <p id="selectedSize" class="selected-size"></p>
+            </div>
+        </div>
+
+        <button class="add-to-cart">🛒 Thêm vào giỏ hàng</button>
+    </div>
+</div>
+
+<script>
+    // Đổi ảnh chính khi click thumbnail
+    const thumbnails = document.querySelectorAll('.thumb');
+    const mainImage = document.getElementById('mainImage');
+
+    thumbnails.forEach(img => {
+        img.addEventListener('click', () => {
+            mainImage.src = img.src;
+            thumbnails.forEach(t => t.style.borderColor = 'transparent');
+            img.style.borderColor = '#0077ff';
+        });
+    });
+
+    // Hiển thị size được chọn
+    const sizeButtons = document.querySelectorAll('.size-btn');
+    const selectedSize = document.getElementById('selectedSize');
+
+    sizeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            sizeButtons.forEach(b => b.style.borderColor = '#ccc');
+            btn.style.borderColor = '#0077ff';
+            selectedSize.textContent = "Size bạn chọn: " + btn.textContent;
+        });
+    });
+</script>

@@ -1,0 +1,40 @@
+﻿@model VoNgocHoaiAn_KtraFE.Models.Product
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+}
+
+<link rel="stylesheet" href="~/Content/product.css" />
+
+<div class="product-page">
+    <div class="gallery">
+        <img id="mainImage" src="@Model.Images[0]" alt="Ảnh sản phẩm" class="main-img" />
+
+        <div class="thumbnails">
+            @for (int i = 0; i < Model.Images.Count; i++)
+            {
+                <img src="@Model.Images[i]" class="thumb" onclick="changeImage('@Model.Images[i]')" />
+            }
+        </div>
+    </div>
+
+    <div class="info">
+        <h2>@Model.Name</h2>
+        <p class="price">@Model.Price.ToString("N0") ₫</p>
+
+        <p>@Model.Description</p>
+
+        <div class="size-section">
+            <label>Chọn size:</label>
+            <div class="sizes">
+                @foreach (var s in Model.Sizes)
+                {
+                    <button class="size-btn" onclick="chooseSize('@s')">@s</button>
+                }
+            </div>
+
+            <input type="text" id="selectedSize" readonly placeholder="Chưa chọn" />
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/product.js"></script>
